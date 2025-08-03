@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "AiScraper",
+  "version": "1.0.0",
+  "description": "A simple browser extension that scrapes the website you are currently on",
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "permissions": [
+      "sidePanel",
+      "scripting",
+      "storage",
+      "tabs",
+      "activeTab"
+    ],
+    "host_permissions": [
+      "http://*/*",
+      "https://*/*"
+    ],
+    "side_panel": {
+      "default_path": "index.html"
+    },
+    "action": {
+      "default_title": "Open AiScraper Side Panel"
+    },
+    "content_security_policy": {
+      "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+    }
+}
